@@ -1,0 +1,340 @@
+.wall-calendar-page {
+  min-height: 100vh;
+  background: #f5f0e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: "Georgia", serif;
+  perspective: 1200px;
+}
+
+.wall-calendar-card {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto;
+  gap: 0;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  max-width: 1000px;
+  width: 100%;
+  transform-origin: top center;
+  animation: card-flap-slide 700ms cubic-bezier(0.2, 0.72, 0.28, 1) both;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.wall-calendar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.2);
+}
+
+.wall-calendar-image-panel {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  animation: panel-slide-left 540ms ease-out 140ms both;
+}
+
+.wall-calendar-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 360ms ease;
+}
+
+.wall-calendar-image-panel:hover .wall-calendar-hero-image {
+  transform: scale(1.03);
+}
+
+.wall-calendar-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 16px 16px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+  color: #fff;
+}
+
+.wall-calendar-month-label {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.wall-calendar-year-label {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+
+.wall-calendar-panel {
+  padding: 24px 20px;
+  border-left: 1px solid #e8e0d0;
+  border-right: 1px solid #e8e0d0;
+  display: flex;
+  flex-direction: column;
+  animation: panel-fade-up 540ms ease-out 220ms both;
+}
+
+.wall-calendar-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.wall-calendar-nav-button {
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #555;
+  transition: background 0.15s, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-btn:hover {
+  background: #f0e8d8;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.wall-calendar-nav-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+.wall-calendar-week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 6px;
+}
+
+.wall-calendar-weekday-label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #888;
+  letter-spacing: 0.5px;
+  padding: 4px 0;
+}
+
+.wall-calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  flex: 1;
+}
+
+.day-cell-empty {
+  min-height: 29px;
+}
+
+.day-cell {
+  text-align: center;
+  padding: 6px 2px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s, transform 0.12s ease;
+  font-weight: normal;
+  color: #333;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.day-cell.is-in-range {
+  color: #5a3e1b;
+  background: #e8dcc8;
+  border-radius: 0;
+}
+
+.day-cell.is-today {
+  font-weight: bold;
+  color: #a0600a;
+  background: #fff3e0;
+  border: 1px solid #f0a050;
+}
+
+.day-cell.is-in-range.is-today {
+  background: #e8dcc8;
+}
+
+.day-cell.is-start,
+.day-cell.is-end {
+  color: #fff;
+  background: #8b6343;
+  border: 1px solid transparent;
+}
+
+.day-cell.is-start {
+  border-radius: 4px 0 0 4px;
+}
+
+.day-cell.is-end {
+  border-radius: 0 4px 4px 0;
+}
+
+.day-cell.is-start.is-end {
+  border-radius: 4px;
+}
+
+.day-cell:not(.is-start):not(.is-end):hover {
+  background: #f5ece0;
+  transform: translateY(-1px);
+}
+
+.wall-calendar-notes-panel {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  background: #faf8f3;
+  animation: panel-slide-right 800ms ease-out 300ms both;
+}
+
+.wall-calendar-notes-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #888;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.wall-calendar-selection-info {
+  font-size: 12px;
+  color: #a0896a;
+  margin-bottom: 12px;
+  min-height: 32px;
+  line-height: 1.5;
+}
+
+.wall-calendar-textarea {
+  flex: 1;
+  resize: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 13px;
+  font-family: "Georgia", serif;
+  background: #fff;
+  color: #333;
+  line-height: 1.7;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wall-calendar-textarea:focus {
+  border-color: #c5a27c;
+  box-shadow: 0 0 0 3px rgba(197, 162, 124, 0.18);
+}
+
+.wall-calendar-clear-btn {
+  margin-top: 10px;
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 11px;
+  color: #999;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.clear-btn:hover {
+  background: #f5ece0;
+  color: #6f6253;
+  transform: translateY(-1px);
+}
+
+@keyframes card-flap-slide {
+  0% {
+    opacity: 0;
+    transform: rotateX(-14deg) translateY(18px);
+  }
+  60% {
+    opacity: 1;
+    transform: rotateX(1.5deg) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes panel-slide-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panel-slide-right {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panel-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-calendar-card,
+  .wall-calendar-image-panel,
+  .wall-calendar-panel,
+  .wall-calendar-notes-panel {
+    animation: none;
+  }
+
+  .wall-calendar-card,
+  .wall-calendar-hero-image,
+  .wall-calendar-nav-button,
+  .day-cell,
+  .wall-calendar-textarea,
+  .wall-calendar-clear-btn {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .cal-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cal-image-panel {
+    min-height: 200px;
+  }
+
+  .cal-notes-panel {
+    border-top: 1px solid #e8e0d0;
+  }
+}
